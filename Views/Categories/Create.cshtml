@@ -1,0 +1,18 @@
+@model InventoryMvcApp.Models.Category
+@{ ViewData["Title"] = "Create Category"; }
+
+<h1 class="h3 mb-3">Create Category</h1>
+<div class="card shadow-sm col-md-6">
+    <div class="card-body">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
