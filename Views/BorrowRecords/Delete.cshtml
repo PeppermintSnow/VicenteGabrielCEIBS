@@ -1,0 +1,14 @@
+@model InventoryMvcApp.Models.BorrowRecord
+@{ ViewData["Title"] = "Delete Borrow Record"; }
+
+<h1 class="h3 mb-3">Delete Borrow Record</h1>
+<div class="card shadow-sm col-md-6">
+    <div class="card-body">
+        <p>Delete borrow record for <strong>@Model.Equipment?.ItemName</strong> (Qty: @Model.Quantity)?</p>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

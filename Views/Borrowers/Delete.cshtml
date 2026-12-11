@@ -1,0 +1,15 @@
+@model InventoryMvcApp.Models.Borrower
+@{ ViewData["Title"] = "Delete Borrower"; }
+
+<h1 class="h3 mb-3">Delete Borrower</h1>
+<div class="card shadow-sm col-md-6">
+    <div class="card-body">
+        <p>Delete borrower <strong>@Model.FullName</strong>?</p>
+        <form asp-action="Delete">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

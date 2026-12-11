@@ -1,0 +1,27 @@
+@model InventoryMvcApp.Models.Equipment
+@{ ViewData["Title"] = "Equipment Details"; }
+
+<div class="card shadow-sm mb-3">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">@Model.ItemName (@Model.AssetTag)</h4>
+        @if (Model.IsOperational)
+        {
+            <span class="badge bg-success">Operational</span>
+        }
+        else
+        {
+            <span class="badge bg-danger">Under Repair</span>
+        }
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Brand</dt><dd class="col-sm-9">@Model.Brand</dd>
+            <dt class="col-sm-3">Category</dt><dd class="col-sm-9">@Model.Category?.Name</dd>
+            <dt class="col-sm-3">Unit Cost</dt><dd class="col-sm-9">PHP @Model.UnitCost.ToString("N2")</dd>
+            <dt class="col-sm-3">Available / Total</dt><dd class="col-sm-9">@Model.AvailableStock / @Model.TotalQuantity</dd>
+            <dt class="col-sm-3">Date Acquired</dt><dd class="col-sm-9">@Model.DateAcquired.ToString("yyyy-MM-dd")</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Equipment</a>
